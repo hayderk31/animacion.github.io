@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Marcador con ondas expansivas</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .marker-wrap {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      pointer-events: none;
+    }
+
+    .marker-core {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #aef3f8 18%, #13B6CD 65%);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: center;
+      animation: core-pulse 2.5s ease-in-out infinite;
+      z-index: 3;
+    }
+
+    /* Ondas expansivas */
+    .wave {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.5);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(19, 182, 205, 0.25);
+      z-index: 1;
+      animation: wave 4s infinite;
+    }
+
+    /* Ondas extra con distintos tiempos */
+    .wave:nth-child(2) { animation-delay: 0.8s; background: rgba(19,182,205,0.20); }
+    .wave:nth-child(3) { animation-delay: 1.6s; background: rgba(19,182,205,0.15); }
+    .wave:nth-child(4) { animation-delay: 2.4s; background: rgba(19,182,205,0.12); }
+
+    @keyframes core-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    /* 🌊 Ondas mucho más grandes y suaves */
+    @keyframes wave {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 0.9;
+      }
+      60% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(5.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="marker-wrap">
+    <div class="marker-core"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+</body>
+</html>
